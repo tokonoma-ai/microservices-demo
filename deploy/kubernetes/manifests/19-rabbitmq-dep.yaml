@@ -29,10 +29,10 @@ spec:
     metadata:
       labels:
         name: rabbitmq
-      annotations:
-        # The Service carries the scrape annotations; scraping both would
-        # collect the same endpoint twice.
-        prometheus.io/scrape: "false"
+      # No prometheus.io/scrape annotation. Our Prometheus scrapes the Service, and
+      # its pod job only takes pods that opt in, so leaving it off adds no second
+      # scrape there. Set to "false", it also blocked pod-discovering scrapers such
+      # as the Observe agent, which finds this pod by its port named "metrics".
     spec:
       containers:
       - name: rabbitmq
