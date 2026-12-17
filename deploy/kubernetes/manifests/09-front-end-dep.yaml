@@ -13,6 +13,11 @@ spec:
     metadata:
       labels:
         name: front-end
+      annotations:
+        # Where the metrics are, for scrapers that discover pods (the Observe agent).
+        # No prometheus.io/scrape: our Prometheus scrapes the Service, and its pod
+        # job only takes pods that opt in, so this adds no second scrape there.
+        prometheus.io/port: "8079"
     spec:
       containers:
       - name: front-end
